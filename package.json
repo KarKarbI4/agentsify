@@ -1,0 +1,29 @@
+{
+  "name": "agentsify",
+  "version": "0.1.0",
+  "description": "Bootstrap agent-agnostic AI configuration for any repository",
+  "bin": {
+    "agentsify": "src/agentsify.js"
+  },
+  "keywords": [
+    "ai",
+    "agents",
+    "claude",
+    "cursor",
+    "cli"
+  ],
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/KarKarbI4/agentsify.git"
+  },
+  "homepage": "https://github.com/KarKarbI4/agentsify#readme",
+  "bugs": "https://github.com/KarKarbI4/agentsify/issues",
+  "author": "KarKarbI4 <tvs.private@gmail.com>",
+  "files": [
+    "src/agentsify.js"
+  ],
+  "engines": {
+    "node": ">=14"
+  }
+}

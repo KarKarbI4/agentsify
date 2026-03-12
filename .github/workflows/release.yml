@@ -1,0 +1,32 @@
+name: Release
+
+on:
+  push:
+    branches: [main]
+
+concurrency: ${{ github.workflow }}-${{ github.ref }}
+
+permissions:
+  id-token: write
+  contents: read
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          registry-url: "https://registry.npmjs.org"
+
+      - name: Publish if version not yet on npm
+        run: |
+          VERSION=$(node -p "require('./package.json').version")
+          if npm view "agentsify@$VERSION" version 2>/dev/null; then
+            echo "agentsify@$VERSION already published, skipping"
+          else
+            echo "agentsify@$VERSION not on npm, publishing..."
+            npm publish --provenance --access public
+          fi
